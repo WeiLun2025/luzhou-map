@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
 
   <!-- 網站分頁圖示 -->
-  <link rel="icon" type="image/ico" href="/assets/favicon.ico">
+  <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
 
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -47,9 +47,6 @@
       <button class="tool-btn" onclick="openLandingModal()" title="檢視都市計畫爭議始末與官方會議紀錄">
         📜 爭議始末
       </button>
-      <!-- <button class="tool-btn" onclick="generateCurrentViewShareCard()" title="生成當前畫面之社群分享圖卡">
-        📸 截圖分享
-      </button> -->
     </div>
   </header>
 
@@ -147,64 +144,8 @@
     </div>
   </div>
 
-  <!-- ================= 社群圖卡一鍵分享預覽 Modal ================= -->
-  <!-- <div id="shareModal" class="modal-overlay hidden">
-    <div class="modal-window share-modal-window">
-      <div class="modal-header">
-        <span class="modal-tag" style="background:rgba(59,130,246,0.15); color:#60a5fa; border-color:rgba(59,130,246,0.3);">
-          📸 社群圖卡一鍵產生器
-        </span>
-        <h3 class="modal-title" style="font-size:20px;">蘆洲在地發聲・高畫質社群圖卡</h3>
-        <p class="modal-subtitle">已自動合成當前地圖視角與爭議衝擊分析，歡迎分享至「我是蘆洲人」或 LINE 群組！</p>
-        <button class="modal-close-icon" onclick="closeShareModal()">✕</button>
-      </div>
-
-      <div class="modal-body">
-        <div class="share-card-canvas-container">
-          <div id="shareLoading" style="padding: 40px; color:#aaa; font-size:14px;">
-            ⏳ 正在渲染高解析度社群圖卡中，請稍候...
-          </div>
-          <img id="shareCardPreview" alt="分享圖卡預覽" style="display:none;" />
-        </div>
-      </div>
-
-      <div class="modal-footer" style="justify-content: flex-end; gap: 12px;">
-        <button class="tool-btn" onclick="closeShareModal()">關閉</button>
-        <button class="tool-btn" id="btnCopyCard" style="background:#2563eb; color:#fff; border-color:#3b82f6;">
-          📋 複製圖片到剪貼簿
-        </button>
-        <button class="btn-cta-enter" id="btnDownloadCard" style="background:#10b981; box-shadow:0 4px 16px rgba(16,185,129,0.4);">
-          💾 下載圖卡 (PNG)
-        </button>
-      </div>
-    </div>
-  </div> -->
-
-
-
-  <!-- ================= 隱藏的圖卡繪製模板 (供 html2canvas 渲染) ================= -->
-  <div id="exportCardTemplate">
-    <div class="export-card-header">
-      <div class="export-card-title" id="exportCardTitle">蘆洲平行世界：蘆北開發模擬器</div>
-      <div class="export-card-badge" id="exportCardBadge">情境 A</div>
-    </div>
-    <img id="exportCardMapImg" class="export-card-map-img" alt="地圖截圖" />
-    <div class="export-card-content">
-      <div class="export-card-poi-name" id="exportCardPoiName">重點分析標題</div>
-      <div style="font-size:13px; font-weight:700; margin-bottom:6px;" id="exportCardStatus">狀態</div>
-      <div class="export-card-impact" id="exportCardImpact">影響評估</div>
-      <div style="font-size:11px; color:#aaa;" id="exportCardLocation">地點位置</div>
-    </div>
-    <div class="export-card-footer">
-      <span>🏠 蘆洲在地居民自發整理・關心家鄉生活品質</span>
-      <span>📢 守護生活環境・理性公共討論</span>
-    </div>
-  </div>
-
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <!-- html2canvas JS (截圖分享功能) -->
-  <!-- <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script> -->
   <!-- 核心主邏輯 -->
   <script src="./main.js"></script>
 </body>

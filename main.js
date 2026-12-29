@@ -1,6 +1,6 @@
 /**
  * 蘆洲平行世界：蘆北開發模擬器 (Luzhou Parallel World Simulator)
- * 核心腳本：地圖渲染、情境切換 (A/B)、車流 Polyline、Landing Modal 與社群圖卡截圖生成
+ * 核心腳本：地圖渲染、情境切換 (A/B)、車流 Polyline 與說明視窗
  */
 
 // 全域狀態
@@ -9,7 +9,6 @@ let poiData = null;
 let currentMarkers = [];
 let currentPolylines = [];
 let showTrafficLayer = true;
-let activePopupPoi = null;
 
 // 初始視角（「回到初始視角」按鈕與首次載入共用）
 const INITIAL_VIEW = { center: [25.091075081217646, 121.4707620829601], zoom: 15 };
@@ -55,7 +54,6 @@ new ResetViewControl().addTo(map);
 // 平滑飛回初始位置與縮放等級，並關閉開啟中的彈窗
 function resetMapView() {
   map.closePopup();
-  activePopupPoi = null;
   map.stop(); // 取消進行中的平移 / 縮放動畫
 
   const reduceMotion = window.matchMedia &&
@@ -291,10 +289,6 @@ function renderPois() {
       className: isScenarioA ? 'traffic-tooltip' : 'traffic-tooltip traffic-tooltip-safe'
     });
 
-    marker.on('click', () => {
-      activePopupPoi = feature;
-    });
-
     currentMarkers.push(marker);
   });
 }
@@ -342,11 +336,6 @@ function createPopupContent(feature, scenario) {
         <div class="popup-disclaimer">
           💡 本模擬為在地鄉親針對都市計畫方案之生活情境推演，非官方評估，數字多為估算，供居民理性討論家園未來。
         </div>
-        <!--<div class="popup-action-row">
-          <button class="btn-popup-share" onclick="generateShareCardForFeature('${feature.id}')">
-            📸 分享此點生活推演圖卡
-          </button>
-        </div> -->
       </div>
     </div>
   `;
@@ -454,11 +443,6 @@ function renderRoutes() {
           <div class="popup-disclaimer">
             💡 本模擬為在地鄉親針對都市計畫方案之生活情境推演，非官方評估，數字多為估算，供居民理性討論家園未來。
           </div>
-          <!-- <div class="popup-action-row">
-            <button class="btn-popup-share" onclick="generateShareCardForFeature('${feature.id}')">
-              📸 分享此路段生活推演圖卡
-            </button>
-          </div> -->
         </div>
       </div>
     `;
@@ -513,166 +497,4 @@ function updateHudDashboard() {
       elTrafficSpeed.className = 'hud-value safe';
     }
   }
-}
-
-// =========================================================================
-// 社群圖卡一鍵分享功能 (整合 html2canvas)
-// =========================================================================
-
-// 為特定 Feature 產生分享圖卡
-// function generateShareCardForFeature(featureId) {
-//   if (!poiData) return;
-//   const feature = poiData.features.find(f => f.id === featureId);
-//   if (!feature) return;
-
-//   const props = feature.properties;
-//   const scenario = isScenarioA ? props.scenario_A : props.scenario_B;
-
-//   // 定位到該 POI 或路線中心
-//   if (feature.geometry.type === 'Point') {
-//     map.flyTo([feature.geometry.coordinates[1], feature.geometry.coordinates[0]], 16, {
-//       duration: 0.8
-//     });
-//   } else if (feature.geometry.type === 'LineString') {
-//     const midIdx = Math.floor(feature.geometry.coordinates.length / 2);
-//     const midCoord = feature.geometry.coordinates[midIdx];
-//     map.flyTo([midCoord[1], midCoord[0]], 15, {
-//       duration: 0.8
-//     });
-//   }
-
-//   // 稍等地圖平移後擷取
-//   setTimeout(() => {
-//     captureAndShowShareModal(feature, scenario);
-//   }, 900);
-// }
-
-// 頂部全景圖卡生成
-function generateCurrentViewShareCard() {
-  const currentScenarioName = isScenarioA ? '🔴 情境 A：批發市場遷入（推演）' : '🟢 情境 B：無批發市場・兩案脫鉤';
-  const customFeature = {
-    properties: {
-      name: isScenarioA ? '蘆洲北側開發區：若果菜市場遷入的生活衝擊推演' : '蘆洲北側開發區：若不設市場的生活情境推演',
-      location_description: '環堤大道沿線、蘆洲抽水站至成蘆橋區域'
-    }
-  };
-  const customScenario = {
-    status: currentScenarioName,
-    impact: isScenarioA 
-      ? '若批發市場遷入蘆洲，清晨可能湧入大量果菜貨車與批發車流，對環堤大道與周邊生活道路的交通與居住品質都是挑戰。（情境推演）'
-      : '若不設批發市場並讓急重症醫院與果菜市場脫鉤，濱河用地可維持公園綠地，醫院也能獨立走審議程序。（情境推演）',
-    badge_color: isScenarioA ? '#FF3344' : '#10B981'
-  };
-
-  captureAndShowShareModal(customFeature, customScenario);
-}
-
-// 核心擷取邏輯：抓取地圖畫面並合成至分享模板
-// function captureAndShowShareModal(feature, scenario) {
-//   const mapElement = document.getElementById('map');
-//   const shareModal = document.getElementById('shareModal');
-//   const previewImg = document.getElementById('shareCardPreview');
-//   const loadingIndicator = document.getElementById('shareLoading');
-
-//   // 開啟 Modal 並顯示載入中
-//   shareModal.classList.remove('hidden');
-//   loadingIndicator.style.display = 'block';
-//   previewImg.style.display = 'none';
-
-//   // 嘗試使用 html2canvas 捕捉地圖
-//   html2canvas(mapElement, {
-//     useCORS: true,
-//     allowTaint: false,
-//     logging: false,
-//     scale: 1
-//   }).then(canvas => {
-//     // 取得地圖截圖 DataURL
-//     let mapDataUrl = '';
-//     try {
-//       mapDataUrl = canvas.toDataURL('image/png');
-//     } catch (e) {
-//       console.warn('Canvas toDataURL tainted, 使用無底圖備用方案');
-//     }
-
-//     renderFinalTemplate(mapDataUrl, feature, scenario);
-//   }).catch(err => {
-//     console.warn('地圖底圖截圖受限，轉用純文字與圖表圖卡樣式：', err);
-//     renderFinalTemplate('', feature, scenario);
-//   });
-// }
-
-function renderFinalTemplate(mapDataUrl, feature, scenario) {
-  const previewImg = document.getElementById('shareCardPreview');
-  const loadingIndicator = document.getElementById('shareLoading');
-
-  // 填充內容
-  document.getElementById('exportCardTitle').innerText = '蘆洲平行世界：蘆北開發模擬器';
-  const badgeEl = document.getElementById('exportCardBadge');
-  badgeEl.innerText = isScenarioA ? '情境 A：有批發市場' : '情境 B：無批發市場';
-  badgeEl.style.backgroundColor = isScenarioA ? '#FF3344' : '#10B981';
-  badgeEl.style.color = isScenarioA ? '#fff' : '#064e3b';
-
-  document.getElementById('exportCardPoiName').innerText = feature.properties.name;
-  document.getElementById('exportCardStatus').innerText = `【現況狀態】${scenario.status}`;
-  document.getElementById('exportCardStatus').style.color = scenario.badge_color || (isScenarioA ? '#FF3344' : '#10B981');
-  document.getElementById('exportCardImpact').innerText = scenario.impact;
-  document.getElementById('exportCardLocation').innerText = `📍 ${feature.properties.location_description}`;
-  
-  const mapImgEl = document.getElementById('exportCardMapImg');
-  if (mapDataUrl) {
-    mapImgEl.src = mapDataUrl;
-    mapImgEl.style.display = 'block';
-  } else {
-    mapImgEl.style.display = 'none';
-  }
-
-  const template = document.getElementById('exportCardTemplate');
-
-  html2canvas(template, {
-    scale: 2,
-    useCORS: true,
-    onclone: (clonedDoc) => {
-      const clonedTemplate = clonedDoc.getElementById('exportCardTemplate');
-      clonedTemplate.style.display = 'block';
-      clonedTemplate.style.position = 'static';
-    }
-  }).then(finalCanvas => {
-    const finalImgData = finalCanvas.toDataURL('image/png');
-    previewImg.src = finalImgData;
-    previewImg.style.display = 'block';
-    loadingIndicator.style.display = 'none';
-
-    // 綁定下載按鈕
-    const downloadBtn = document.getElementById('btnDownloadCard');
-    downloadBtn.onclick = () => {
-      const a = document.createElement('a');
-      a.href = finalImgData;
-      a.download = `蘆洲平行世界_模擬圖卡_${isScenarioA ? '情境A' : '情境B'}_${Date.now()}.png`;
-      a.click();
-    };
-
-    // 複製按鈕 (若瀏覽器支援 ClipboardItem)
-    const copyBtn = document.getElementById('btnCopyCard');
-    copyBtn.onclick = () => {
-      if (navigator.clipboard && window.ClipboardItem) {
-        finalCanvas.toBlob(blob => {
-          const item = new ClipboardItem({ 'image/png': blob });
-          navigator.clipboard.write([item]).then(() => {
-            alert('✅ 圖卡已成功複製到剪貼簿！可直接貼在 Facebook、LINE 或 Threads！');
-          }).catch(() => {
-            alert('複製失敗，請直接點擊「下載圖卡 PNG」手動儲存。');
-          });
-        });
-      } else {
-        alert('您的瀏覽器不支援直接複製圖片，請直接點擊「下載圖卡 PNG」。');
-      }
-    };
-  }).catch(err => {
-    console.error('圖卡渲染錯誤：', err);
-    loadingIndicator.innerText = '圖卡生成失敗，請重試。';
-  });
-}
-
-function closeShareModal() {
-  document.getElementById('shareModal').classList.add('hidden');
 }
