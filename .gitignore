@@ -1,0 +1,13 @@
+# 機密與本機設定
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# AI 技能（可重新安裝）與本機任務票
+.claude/skills/
+.scratch/
+
+# 工具產物
+node_modules/
+.vercel/
