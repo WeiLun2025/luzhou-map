@@ -59,7 +59,7 @@ test('路線標明是市府規劃還是居民推演，點位顯示位置', () =>
 
 test('儀表板依情境顯示對應文字', () => {
   const [traffic] = describeDashboard(data, 'B');
-  assert.deepEqual(traffic, { label: '批發採購車流', text: '不增加三重市場車流', tone: 'safe' });
+  assert.deepEqual(traffic, { label: '批發採購車流', text: '不增加三重市場車流' });
   assert.equal(describeDashboard(data, 'A').length, data.dashboard.length);
 });
 
@@ -68,6 +68,11 @@ test('查無依據的說法不會再出現', () => {
   for (const claim of ['上千輛', 'km/h', '財務的考量', '找不到', '6-8 米', '若設水肥']) {
     assert.ok(!text.includes(claim), `仍出現「${claim}」`);
   }
+});
+
+test('不用紅綠燈號或警示符號暗示哪個情境比較好', () => {
+  const text = readText('luzhou_pois.json') + readText('index.html') + JSON.stringify(describePlaces(data, 'A')) + JSON.stringify(describePlaces(data, 'B'));
+  for (const mark of ['🔴', '🟢', '⚠️']) assert.ok(!text.includes(mark), `仍出現「${mark}」`);
 });
 
 const props = d => d.features[0].properties;

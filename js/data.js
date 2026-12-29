@@ -37,7 +37,6 @@ export function validateData(data) {
     requireText(`dashboard 第 ${i + 1} 項`, item, 'label');
     for (const key of SCENARIO_KEYS) {
       requireText(`dashboard 第 ${i + 1} 項的 ${key}`, item[key], 'text');
-      requireText(`dashboard 第 ${i + 1} 項的 ${key}`, item[key], 'tone');
     }
   });
 

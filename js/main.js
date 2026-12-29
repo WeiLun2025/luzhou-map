@@ -18,8 +18,9 @@ let scenario = 'A';
 let routesVisible = true;
 
 function render() {
-  btnA.classList.toggle('active', scenario === 'A');
-  btnB.classList.toggle('active', scenario === 'B');
+  document.body.dataset.scenario = scenario; // CSS 依此決定整頁的情境顏色
+  btnA.setAttribute('aria-pressed', scenario === 'A');
+  btnB.setAttribute('aria-pressed', scenario === 'B');
   if (!data) return;
   layers.render(describePlaces(data, scenario));
   renderDashboard(describeDashboard(data, scenario));
@@ -34,8 +35,8 @@ btnA.addEventListener('click', () => setScenario('A'));
 btnB.addEventListener('click', () => setScenario('B'));
 btnTraffic.addEventListener('click', () => {
   routesVisible = !routesVisible;
-  btnTraffic.classList.toggle('active-filter', routesVisible);
-  btnTraffic.textContent = `🚦 車流圖層：已${routesVisible ? '開啟' : '關閉'}`;
+  btnTraffic.setAttribute('aria-pressed', routesVisible);
+  btnTraffic.textContent = `🚦 路線圖層：${routesVisible ? '開啟' : '關閉'}`;
   layers.setRoutesVisible(routesVisible);
 });
 

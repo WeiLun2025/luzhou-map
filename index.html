@@ -17,10 +17,10 @@
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
-  <!-- 自訂恐怖島警示風格樣式表 -->
+  <!-- 自訂樣式 -->
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
+<body data-scenario="A">
 
   <!-- ================= 頂部導覽與情境控制膠囊 ================= -->
   <header class="top-navbar">
@@ -31,18 +31,18 @@
 
     <!-- A/B 雙情境切換群組 -->
     <div class="scenario-group">
-      <button id="btnScenarioA" class="panel-btn btn-scenario-a active" title="查看若三重果菜市場遷入蘆洲的情境推演">
-        🔴 情境 A：市場遷入蘆洲
+      <button id="btnScenarioA" class="panel-btn btn-scenario-a" aria-pressed="true" title="查看若三重果菜市場遷入蘆洲的情境推演">
+        情境 A：市場遷入蘆洲
       </button>
-      <button id="btnScenarioB" class="panel-btn btn-scenario-b" title="查看若三重果菜市場不遷入蘆洲的情境推演">
-        🟢 情境 B：市場不遷入
+      <button id="btnScenarioB" class="panel-btn btn-scenario-b" aria-pressed="false" title="查看若三重果菜市場不遷入蘆洲的情境推演">
+        情境 B：市場不遷入
       </button>
     </div>
 
     <!-- 輔助工具群組 -->
     <div class="scenario-group">
-      <button id="btnToggleTraffic" class="tool-btn active-filter" title="開關擬真交通路網車流圖層">
-        🚦 車流圖層：已開啟
+      <button id="btnToggleTraffic" class="tool-btn" aria-pressed="true" title="顯示或隱藏路線">
+        🚦 路線圖層：開啟
       </button>
       <button id="btnOpenLanding" class="tool-btn" title="檢視都市計畫爭議始末與官方會議紀錄">
         📜 爭議始末
@@ -56,44 +56,43 @@
   <!-- ================= 底部衝擊評估 HUD 儀表板 ================= -->
   <aside class="hud-impact-bar" id="hudBar"></aside>
 
-  <!-- ================= 恐怖島風格 Landing Page 說明彈窗 ================= -->
-  <div id="landingModal" class="modal-overlay hidden">
-    <div class="modal-window">
+  <!-- ================= 「爭議始末」說明視窗 ================= -->
+  <dialog id="landingModal" class="modal-window" aria-labelledby="landingTitle">
       <div class="modal-header">
         <span class="modal-tag">📌 蘆洲在地居民自發整理・都市計畫生活衝擊情境推演</span>
-        <h2 class="modal-title">蘆洲平行世界：蘆北開發模擬器</h2>
+        <h2 class="modal-title" id="landingTitle" tabindex="-1" autofocus>蘆洲平行世界：蘆北開發模擬器</h2>
         <p class="modal-subtitle">
           三重果菜市場搬遷蘆洲？銀河灣計畫對在地生活有何影響？<br/>
           依公開的都市計畫規劃內容，推演不同決策下的生活衝擊，供全體鄉親理性參考。本站為居民自發整理的情境推演，非官方評估。
         </p>
-        <button class="modal-close-icon" data-close-modal title="關閉">✕</button>
+        <button class="modal-close-icon" data-close-modal title="關閉" aria-label="關閉">✕</button>
       </div>
 
       <div class="modal-body">
         <!-- 都市計畫歷程時間軸 -->
         <div class="timeline-card">
-          <div class="time-step step-1">
+          <div class="time-step">
             <div class="step-year">108 年公開展覽</div>
             <div class="step-title">草案已有集貨場用的市場用地</div>
             <div class="step-desc">
               108 年 8 月公展草案包含公園、醫療設施，以及供大台北農產品集貨場搬遷的「批發兼零售市場用地」。當時還沒有納入三重果菜市場。（<a href="https://www.ntcaa.org.tw/Content/Files/News/141141b1144f4d06a564baa314d5fe3b.pdf" target="_blank" rel="noopener">市都委會紀錄</a>、<a href="https://www.agriculture.ntpc.gov.tw/uploadfiles/annex/20250814165914_1.pdf" target="_blank" rel="noopener">市府簡報</a>）
             </div>
           </div>
-          <div class="time-step step-2">
+          <div class="time-step">
             <div class="step-year">109 年審議</div>
             <div class="step-title">公24 改為批發市場用地</div>
             <div class="step-desc">
               市府提出把三重果菜市場遷到蘆北。市都委會 7 月通過，將原公展的公24 與機八用地改為 3.51 公頃批發市場用地，8 月報內政部。居民質疑變更後沒有重新公展。（<a href="https://www.ntcaa.org.tw/Content/Files/News/141141b1144f4d06a564baa314d5fe3b.pdf" target="_blank" rel="noopener">市都委會紀錄</a>、<a href="https://www.agriculture.ntpc.gov.tw/uploadfiles/annex/20250820184913_1.pdf" target="_blank" rel="noopener">說明會紀錄</a>）
             </div>
           </div>
-          <div class="time-step step-3">
+          <div class="time-step">
             <div class="step-year">114 年內政部都委會</div>
             <div class="step-title">退回，要求重辦公展</div>
             <div class="step-desc">
               第 1089 次會議退回全案。依都市計畫法第 19 條，市府應重新辦理公開展覽與說明會。（<a href="https://www.ctee.com.tw/news/20251112701437-431401" target="_blank" rel="noopener">工商時報</a>）
             </div>
           </div>
-          <div class="time-step step-4">
+          <div class="time-step">
             <div class="step-year">115 年重新評估</div>
             <div class="step-title">候選地點擴大，尚未定案</div>
             <div class="step-desc">
@@ -111,28 +110,28 @@
 
         <!-- 雙情境對照說明方塊 -->
         <div class="scenario-explain-box">
-          <div class="scenario-pill danger">
-            <h4>🔴 情境 A：三重果菜市場遷入蘆洲</h4>
+          <div class="scenario-pill scenario-a">
+            <h4>情境 A：三重果菜市場遷入蘆洲</h4>
             <p>凌晨到清晨的貨車與採購車可能增加，醫院時程可能受市場爭議影響。市府規劃同時改善環堤大道，並設置水岸平台。</p>
           </div>
-          <div class="scenario-pill safe">
-            <h4>🟢 情境 B：三重果菜市場不遷入蘆洲</h4>
+          <div class="scenario-pill scenario-b">
+            <h4>情境 B：三重果菜市場不遷入蘆洲</h4>
             <p>不會增加三重市場的車流，但尖峰壅塞和集貨場車流仍在。原公24 是否恢復為公園、醫院何時動工、道路改善是否續辦，都尚未確定。</p>
           </div>
         </div>
+        <p>地圖上的實線是市府規劃動線，虛線是居民推演路徑。</p>
       </div>
 
       <div class="modal-footer">
         <label class="modal-checkbox-label">
           <input type="checkbox" id="dontShowAgainCheckbox">
-          記住我的選擇，下次進入不自動跳出
+          下次進入時不自動顯示
         </label>
         <button class="btn-cta-enter" data-close-modal>
           進入蘆北模擬器 ➔
         </button>
       </div>
-    </div>
-  </div>
+  </dialog>
 
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

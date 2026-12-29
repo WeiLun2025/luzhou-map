@@ -2,14 +2,14 @@
 
 export function popupHtml(view) {
   return `
-    <div class="popup-container">
+    <div class="popup-container" tabindex="-1">
       <div class="popup-header-row">
-        <span class="popup-badge popup-badge-${view.tone}">${view.badge}</span>
+        <span class="popup-badge">${view.badge}</span>
         ${view.routeLabel ? `<span class="popup-route-label">${view.routeLabel}</span>` : ''}
       </div>
       <h3 class="popup-title">${view.title}</h3>
       ${view.location ? `<div class="popup-location-tag">📍 ${view.location}</div>` : ''}
-      <div class="popup-headline-box ${view.tone}">${view.headline}</div>
+      <div class="popup-headline-box">${view.headline}</div>
 
       <section class="popup-projection">
         <h4>💭 居民推演</h4>
@@ -44,8 +44,8 @@ function factHtml({ text, sources }) {
 
 export function tooltipHtml(view) {
   return `
-    <div class="tooltip-title">${view.kind === 'point' ? '📍' : '🚦'} ${view.title}</div>
-    <div class="tooltip-headline ${view.tone}">${view.headline}</div>
+    <div class="tooltip-title">${view.kind === 'point' ? '📍' : '🚦'} ${view.title}${view.routeLabel ? `（${view.routeLabel}）` : ''}</div>
+    <div class="tooltip-headline">${view.headline}</div>
   `;
 }
 
@@ -54,6 +54,6 @@ export function tooltipOptions(view) {
     sticky: true,
     direction: 'top',
     offset: view.kind === 'point' ? [0, -14] : [0, -10],
-    className: view.tone === 'danger' ? 'traffic-tooltip' : 'traffic-tooltip traffic-tooltip-safe',
+    className: 'traffic-tooltip',
   };
 }

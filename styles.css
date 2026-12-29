@@ -1,25 +1,16 @@
 /* ==========================================================================
    蘆洲平行世界：蘆北開發模擬器 (Luzhou Parallel World Simulator)
-   視覺風格：恐怖島 / 政策島極簡暗黑高對比警示風 (Dark Alert / Civic Tech)
+   視覺風格：深色高對比。情境 A 橘色、情境 B 藍色，不用紅綠暗示好壞。
+   字級：內文至少 16px，輔助文字至少 14px。
    ========================================================================== */
 
 :root {
   color-scheme: dark;
   --bg-main: #0c0d10;
   --bg-card: rgba(20, 22, 28, 0.94);
-  --bg-card-hover: rgba(28, 31, 40, 0.98);
   --border-dim: #262a35;
-  --border-alert-red: #ff3344;
-  --border-safe-green: #10b981;
-  --red-neon: #ff2a3a;
-  --red-glow: rgba(255, 42, 58, 0.4);
-  --green-neon: #10b981;
-  --green-glow: rgba(16, 185, 129, 0.35);
-  --blue-neon: #3b82f6;
-  --yellow-alert: #f59e0b;
   --text-main: #f3f4f6;
   --text-dim: #9ca3af;
-  --text-highlight: #ffffff;
   --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
   --radius-sm: 6px;
   --radius-md: 12px;
@@ -28,6 +19,18 @@
   /* 由 js/layout.js 依實際尺寸寫入，供手機版讓開導覽列 / HUD 使用 */
   --navbar-h: 56px;
   --hud-h: 64px;
+
+  --scenario-a: #fb923c;
+  --scenario-b: #60a5fa;
+}
+
+/* 目前情境的顏色，js/main.js 會切換 body 的 data-scenario */
+body[data-scenario="A"] { --scenario: var(--scenario-a); }
+body[data-scenario="B"] { --scenario: var(--scenario-b); }
+
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
 }
 
 * {
@@ -55,7 +58,7 @@ body, html {
   background: #0d0f14;
 }
 
-/* 恐怖島極簡暗黑高對比濾鏡 (無須 API Key，100% 繁中街道路名清楚) */
+/* 把 OpenStreetMap 底圖轉成深色，不需要 API Key */
 .map-tiles-dark {
   filter: brightness(0.65) invert(1) contrast(2) hue-rotate(190deg) saturate(0.2) brightness(0.8);
 }
@@ -73,7 +76,7 @@ body, html {
   border-radius: var(--radius-sm) !important;
   box-shadow: 0 4px 16px rgba(0,0,0,0.6) !important;
   backdrop-filter: blur(8px);
-  font-size: 12px !important;
+  font-size: 14px !important;
 }
 
 .leaflet-control-layers-expanded {
@@ -105,10 +108,9 @@ body, html {
   display: block;
 }
 
-/* 保留鍵盤操作時的焦點框（下方全域規則會移除其他元素的 outline） */
 .leaflet-container .reset-view-btn:focus-visible {
-  outline: 2px solid var(--yellow-alert) !important;
-  outline-offset: -2px;
+  outline: 3px solid #111827;
+  outline-offset: -3px;
 }
 
 /* ================= 頂部導覽與情境控制膠囊 ================= */
@@ -135,10 +137,9 @@ body, html {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.5px;
-  color: #fff;
+    color: #fff;
   padding-right: 10px;
   border-right: 1px solid var(--border-dim);
   white-space: nowrap;
@@ -147,9 +148,8 @@ body, html {
 .brand-badge .pulse-dot {
   width: 8px;
   height: 8px;
-  background-color: var(--red-neon);
+  background-color: var(--scenario);
   border-radius: 50%;
-  animation: pulse-ring 1.8s infinite;
 }
 
 .scenario-group {
@@ -165,7 +165,7 @@ body, html {
   padding: 8px 16px;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -173,45 +173,26 @@ body, html {
   user-select: none;
 }
 
-/* 情境 A：紅色警示 */
-.btn-scenario-a {
-  background: rgba(255, 42, 58, 0.15);
-  color: #ff99a0;
-  border-color: rgba(255, 42, 58, 0.3);
-}
+.btn-scenario-a { --btn-color: var(--scenario-a); }
+.btn-scenario-b { --btn-color: var(--scenario-b); }
 
-.btn-scenario-a:hover {
-  background: rgba(255, 42, 58, 0.25);
-  color: #fff;
-}
-
-.btn-scenario-a.active {
-  background: var(--red-neon);
-  color: #fff;
-  border-color: #ff5e6c;
-  box-shadow: 0 0 16px var(--red-glow);
-  transform: scale(1.04);
-}
-
-/* 情境 B：綠色安全 */
+.btn-scenario-a,
 .btn-scenario-b {
-  background: rgba(16, 185, 129, 0.15);
-  color: #86efac;
-  border-color: rgba(16, 185, 129, 0.3);
+  background: transparent;
+  color: var(--btn-color);
+  border-color: var(--btn-color);
 }
 
+.btn-scenario-a:hover,
 .btn-scenario-b:hover {
-  background: rgba(16, 185, 129, 0.25);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
 }
 
-.btn-scenario-b.active {
-  background: var(--green-neon);
-  color: #064e3b;
+.btn-scenario-a[aria-pressed="true"],
+.btn-scenario-b[aria-pressed="true"] {
+  background: var(--btn-color);
+  color: #111827;
   font-weight: 700;
-  border-color: #34d399;
-  box-shadow: 0 0 16px var(--green-glow);
-  transform: scale(1.04);
 }
 
 /* 功能選單按鈕 (爭議始末、圖層開關) */
@@ -221,7 +202,7 @@ body, html {
   border: 1px solid var(--border-dim);
   padding: 8px 12px;
   border-radius: var(--radius-pill);
-  font-size: 12px;
+  font-size: 14px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -235,10 +216,9 @@ body, html {
   border-color: #555;
 }
 
-.tool-btn.active-filter {
-  border-color: var(--yellow-alert);
-  color: var(--yellow-alert);
-  background: rgba(245, 158, 11, 0.15);
+.tool-btn[aria-pressed="true"] {
+  border-color: #9ca3af;
+  background: rgba(255, 255, 255, 0.16);
 }
 
 /* ================= 浮動儀表板 HUD (Impact Dashboard Bar) ================= */
@@ -249,8 +229,9 @@ body, html {
   transform: translateX(-50%);
   z-index: 1000;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 16px;
+  width: max-content;
   background: var(--bg-card);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -275,57 +256,23 @@ body, html {
 }
 
 .hud-label {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
+  }
 
 .hud-value {
-  font-size: 14px;
+  color: var(--scenario);
+  font-size: 16px;
   font-weight: 700;
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
-.hud-value.danger {
-  color: var(--red-neon);
-}
-
-.hud-value.safe {
-  color: var(--green-neon);
-}
-
-.hud-value.warning {
-  color: var(--yellow-alert);
-}
-
-/* ================= 恐怖島風格 Landing Page Modal ================= */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
+/* ================= 「爭議始末」說明視窗（<dialog>） ================= */
+.modal-window::backdrop {
   background: rgba(5, 6, 8, 0.85);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  z-index: 2000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-.modal-overlay.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
 }
 
 .modal-window {
@@ -333,14 +280,13 @@ body, html {
   border: 1px solid #2f3442;
   border-radius: 16px;
   max-width: 760px;
-  width: 100%;
+  width: calc(100% - 40px);
   max-height: 90vh;
   max-height: 90dvh;
+  margin: auto;
+  color: var(--text-main);
   overflow-y: auto;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 42, 58, 0.15);
-  display: flex;
-  flex-direction: column;
-  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
   animation: modalIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -359,18 +305,18 @@ body, html {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(255, 42, 58, 0.15);
-  color: var(--red-neon);
-  border: 1px solid rgba(255, 42, 58, 0.3);
-  font-size: 11px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d1d5db;
+  border: 1px solid #475569;
+  font-size: 14px;
   font-weight: 700;
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   margin-bottom: 10px;
-  text-transform: uppercase;
 }
 
 .modal-title {
+  outline: none; /* 開啟時的初始焦點，不需要焦點框 */
   font-size: 24px;
   font-weight: 800;
   color: #fff;
@@ -379,7 +325,7 @@ body, html {
 }
 
 .modal-subtitle {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--text-dim);
   margin-top: 6px;
   line-height: 1.5;
@@ -412,7 +358,7 @@ body, html {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
   color: #d1d5db;
 }
@@ -438,59 +384,41 @@ body, html {
   overflow: hidden;
 }
 
-.time-step::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-}
-
-.time-step.step-1::before { background: #3b82f6; }
-.time-step.step-2::before { background: var(--red-neon); }
-.time-step.step-3::before { background: var(--yellow-alert); }
-.time-step.step-4::before { background: #9ca3af; }
-
 .step-year {
-  font-size: 12px;
+  color: #d1d5db;
+  font-size: 14px;
   font-weight: 700;
   margin-bottom: 4px;
 }
 
-.time-step.step-1 .step-year { color: #60a5fa; }
-.time-step.step-2 .step-year { color: #f87171; }
-.time-step.step-3 .step-year { color: #fbbf24; }
-.time-step.step-4 .step-year { color: #d1d5db; }
-
 .step-title {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 700;
   color: #fff;
   margin-bottom: 6px;
 }
 
 .step-desc {
-  font-size: 12px;
+  font-size: 16px;
   color: var(--text-dim);
   line-height: 1.5;
 }
 
-/* 語音引言警示框 */
+/* 會議紀錄摘錄 */
 .quote-box {
-  background: rgba(245, 158, 11, 0.08);
-  border-left: 4px solid var(--yellow-alert);
+  background: #181a22;
+  border-left: 4px solid #9ca3af;
   padding: 12px 16px;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-size: 13px;
-  color: #fde68a;
-  line-height: 1.5;
+  font-size: 16px;
+  color: #f3f4f6;
+  line-height: 1.6;
 }
 
 .quote-box cite {
   display: block;
-  font-size: 11px;
-  color: #d97706;
+  font-size: 14px;
+  color: #9ca3af;
   margin-top: 4px;
   font-style: normal;
 }
@@ -512,24 +440,19 @@ body, html {
   background: #181b24;
 }
 
-.scenario-pill.danger {
-  border-left: 3px solid var(--red-neon);
-}
-
-.scenario-pill.safe {
-  border-left: 3px solid var(--green-neon);
-}
+.scenario-pill.scenario-a { border-left: 3px solid var(--scenario-a); }
+.scenario-pill.scenario-b { border-left: 3px solid var(--scenario-b); }
 
 .scenario-pill h4 {
-  font-size: 13px;
+  font-size: 16px;
   margin-bottom: 4px;
 }
 
-.scenario-pill.danger h4 { color: #f87171; }
-.scenario-pill.safe h4 { color: #34d399; }
+.scenario-pill.scenario-a h4 { color: var(--scenario-a); }
+.scenario-pill.scenario-b h4 { color: var(--scenario-b); }
 
 .scenario-pill p {
-  font-size: 12px;
+  font-size: 16px;
   color: var(--text-dim);
   line-height: 1.4;
 }
@@ -543,7 +466,7 @@ body, html {
 }
 
 .modal-checkbox-label {
-  font-size: 12px;
+  font-size: 16px;
   color: var(--text-dim);
   display: flex;
   align-items: center;
@@ -552,15 +475,14 @@ body, html {
 }
 
 .btn-cta-enter {
-  background: linear-gradient(135deg, #ff2a3a 0%, #b91c1c 100%);
-  color: #fff;
+  background: #f3f4f6;
+  color: #111827;
   border: none;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
   padding: 12px 28px;
   border-radius: var(--radius-pill);
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(255, 42, 58, 0.4);
   transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
@@ -568,11 +490,10 @@ body, html {
 }
 
 .btn-cta-enter:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 22px rgba(255, 42, 58, 0.6);
+  background: #fff;
 }
 
-/* ================= Custom Leaflet Popup (純粹生活衝擊推演・長輩友善大字版) ================= */
+/* ================= Custom Leaflet Popup (大字版) ================= */
 .leaflet-popup-content-wrapper {
   background: #151822 !important;
   color: var(--text-main) !important;
@@ -595,6 +516,10 @@ body, html {
   border: 1px solid #363e52 !important;
 }
 
+.popup-container:focus {
+  outline: none; /* 鍵盤開啟彈窗時的焦點落點 */
+}
+
 .popup-container {
   margin-top: 26px; /* 留給關閉鈕，不與內容或捲軸重疊 */
   padding: 0 18px 16px;
@@ -610,7 +535,8 @@ body, html {
 
 .popup-header-row {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
   align-items: center;
 }
 
@@ -619,26 +545,16 @@ body, html {
   align-items: center;
   gap: 5px;
   padding: 4px 10px;
+  color: var(--scenario);
+  border: 1px solid var(--scenario);
   border-radius: var(--radius-pill);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   width: fit-content;
 }
 
-.popup-badge-danger {
-  background: rgba(255, 42, 58, 0.2);
-  color: #ff6b77;
-  border: 1px solid #ff3344;
-}
-
-.popup-badge-safe {
-  background: rgba(16, 185, 129, 0.2);
-  color: #34d399;
-  border: 1px solid #10b981;
-}
-
 .popup-title {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 800;
   color: #fff;
   line-height: 1.35;
@@ -649,41 +565,30 @@ body, html {
 .popup-headline-box {
   padding: 10px 12px;
   border-radius: 8px;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 800;
   line-height: 1.45;
-  border-left: 4px solid transparent;
-}
-
-.popup-headline-box.danger {
-  background: rgba(255, 42, 58, 0.15);
-  color: #ff808b;
-  border-left-color: var(--red-neon);
-}
-
-.popup-headline-box.safe {
-  background: rgba(16, 185, 129, 0.15);
-  color: #6ee7b7;
-  border-left-color: var(--green-neon);
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 4px solid var(--scenario);
 }
 
 /* 居民推演、已查證事實、尚未確定 */
 .popup-projection h4,
 .popup-section summary {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   color: #fff;
 }
 
 .popup-projection h5 {
-  font-size: 14px;
+  font-size: 16px;
   color: #cbd5e1;
   margin-top: 8px;
 }
 
 .popup-container ul {
   padding-left: 20px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -703,12 +608,12 @@ body, html {
 
 .popup-source {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   color: #9ca3af;
 }
 
 .popup-route-label {
-  font-size: 12px;
+  font-size: 14px;
   color: #cbd5e1;
   border: 1px solid #475569;
   border-radius: var(--radius-pill);
@@ -716,54 +621,43 @@ body, html {
 }
 
 .popup-location-tag {
-  font-size: 12px;
+  font-size: 14px;
   color: #9ca3af;
   line-height: 1.4;
 }
 
 .popup-disclaimer {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
   color: #94a3b8;
 }
 
-/* ================= 擬真車流 Polyline 與 Hitbox 動畫樣式 ================= */
+/* ================= 路線（實線：市府規劃，虛線：居民推演） ================= */
 .traffic-hitbox {
   cursor: pointer;
 }
 
-/* 徹底移除點擊路線或點位時的藍白色選取外框 (Focus Outline) */
-path.leaflet-interactive:focus,
-path.leaflet-interactive:active,
-.leaflet-container svg path:focus,
-.leaflet-container svg path:active,
-.leaflet-container *:focus,
-.leaflet-container *:active {
-  outline: none !important;
-  box-shadow: none !important;
-  -webkit-tap-highlight-color: transparent !important;
+.route-line {
+  stroke: var(--scenario);
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.8));
+}
+
+/* 透明感應線的焦點以反白路線表示，不畫方框 */
+.traffic-hitbox:focus {
+  outline: none;
 }
 
 .traffic-hover-highlight {
-  filter: drop-shadow(0 0 10px #ffffff) !important;
-  stroke-width: 8px !important;
-}
-
-.traffic-polyline-danger {
-  filter: drop-shadow(0 0 7px rgba(255, 42, 58, 0.85));
-  animation: traffic-dash 2s linear infinite;
-}
-
-.traffic-polyline-safe {
-  filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.7));
+  filter: drop-shadow(0 0 8px #fff);
+  stroke-width: 9px;
 }
 
 /* Hover 浮動即時 Tooltip */
 .traffic-tooltip {
   background: rgba(17, 20, 28, 0.95) !important;
-  border: 1px solid #ff3344 !important;
+  border: 1px solid var(--scenario) !important;
   color: #ffffff !important;
-  font-size: 13px !important;
+  font-size: 15px !important;
   font-weight: 700 !important;
   padding: 6px 12px !important;
   border-radius: 20px !important;
@@ -771,22 +665,14 @@ path.leaflet-interactive:active,
   pointer-events: none;
 }
 
+.traffic-tooltip::before {
+  display: none;
+}
+
 .tooltip-headline {
-  font-size: 12px;
+  color: var(--scenario);
+  font-size: 14px;
   margin-top: 2px;
-}
-
-.tooltip-headline.danger { color: #ff99a0; }
-.tooltip-headline.safe { color: #86efac; }
-
-.traffic-tooltip-safe {
-  border-color: #10b981 !important;
-}
-
-@keyframes traffic-dash {
-  to {
-    stroke-dashoffset: -40;
-  }
 }
 
 /* 點位脈衝光暈 (Pulse Rings) 與 Hover 效果 */
@@ -814,8 +700,9 @@ path.leaflet-interactive:active,
 }
 
 .poi-core-dot {
-  width: 14px;
-  height: 14px;
+  background-color: var(--scenario);
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   border: 2px solid #ffffff;
   box-shadow: 0 0 8px rgba(0,0,0,0.8);
@@ -824,6 +711,7 @@ path.leaflet-interactive:active,
 }
 
 .poi-pulse-ring {
+  background-color: var(--scenario);
   position: absolute;
   width: 28px;
   height: 28px;
@@ -838,10 +726,11 @@ path.leaflet-interactive:active,
   100% { transform: scale(2.2); opacity: 0; }
 }
 
-@keyframes pulse-ring {
-  0% { transform: scale(0.9); opacity: 1; }
-  50% { transform: scale(1.4); opacity: 0.4; }
-  100% { transform: scale(0.9); opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* ==========================================================================
@@ -862,13 +751,12 @@ path.leaflet-interactive:active,
   }
 
   .brand-badge {
-    font-size: 12px;
     padding-right: 6px;
   }
 
   .panel-btn {
     padding: 6px 12px;
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .tool-btn {
@@ -904,11 +792,9 @@ path.leaflet-interactive:active,
   .hud-item {
     flex: 0 0 auto;
     min-width: 120px;
-    font-size: 11px;
   }
 
   .hud-value {
-    font-size: 12px;
     white-space: nowrap;
   }
 }
@@ -918,11 +804,8 @@ path.leaflet-interactive:active,
     grid-template-columns: 1fr;
   }
 
-  .modal-overlay {
-    padding: 12px;
-  }
-
   .modal-window {
+    width: calc(100% - 24px);
     max-height: 94vh;
     max-height: 94dvh;
   }
@@ -937,7 +820,7 @@ path.leaflet-interactive:active,
   }
 
   .modal-title {
-    font-size: 19px;
+    font-size: 21px;
     padding-right: 28px; /* 避開右上角關閉鈕 */
   }
 
@@ -954,6 +837,11 @@ path.leaflet-interactive:active,
 }
 
 @media (max-width: 600px) {
+  /* 小螢幕開啟彈窗時，先隱藏地圖按鈕，避免蓋住彈窗的關閉鈕 */
+  #map:has(.leaflet-popup) .leaflet-control:not(.leaflet-control-attribution) {
+    visibility: hidden;
+  }
+
   .top-navbar {
     left: 8px;
     right: 8px;

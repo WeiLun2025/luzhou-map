@@ -1,5 +1,7 @@
 // 建立 Leaflet 地圖：底圖、縮放與「回到初始視角」按鈕
 
+import { prefersReducedMotion } from './motion.js';
+
 const INITIAL_VIEW = { center: [25.091075081217646, 121.4707620829601], zoom: 15 };
 
 const OSM_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
@@ -10,7 +12,15 @@ const OSM_OPTIONS = {
 };
 
 export function createMap() {
-  const map = L.map('map', { zoomControl: false, minZoom: 13, maxZoom: 19 })
+  const animate = !prefersReducedMotion();
+  const map = L.map('map', {
+    zoomControl: false,
+    minZoom: 13,
+    maxZoom: 19,
+    zoomAnimation: animate,
+    fadeAnimation: animate,
+    markerZoomAnimation: animate,
+  })
     .setView(INITIAL_VIEW.center, INITIAL_VIEW.zoom);
 
   L.control.zoom({ position: 'bottomright' }).addTo(map);
@@ -25,7 +35,7 @@ export function createMap() {
     crossOrigin: true,
   });
   L.control.layers({
-    '🌑 暗黑警示底圖': dark,
+    '🌑 深色底圖': dark,
     '🗺️ 標準繁中街道': standard,
     '🛰️ 真實衛星空照': satellite,
   }, null, { position: 'topright' }).addTo(map);
@@ -57,7 +67,7 @@ function addResetControl(map) {
 function resetView(map) {
   map.closePopup();
   map.stop(); // 取消進行中的平移或縮放動畫
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (prefersReducedMotion()) {
     map.setView(INITIAL_VIEW.center, INITIAL_VIEW.zoom, { animate: false });
   } else {
     map.flyTo(INITIAL_VIEW.center, INITIAL_VIEW.zoom, { duration: 0.8 });
