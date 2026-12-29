@@ -1,20 +1,21 @@
 // 把點位與路線畫到地圖上
 
-import { popupOptions } from './layout.js';
+import { keepPopupInView, popupOptions } from './layout.js';
 import { popupHtml, tooltipHtml, tooltipOptions } from './popup.js';
 
 export function createPlaceLayers(map) {
+  keepPopupInView(map);
   const points = L.layerGroup().addTo(map);
   const routes = L.layerGroup().addTo(map);
 
   return {
-    // places：[{ feature, view }]，view 來自 describePlace()
-    render(places) {
+    // views 來自 describePlaces()
+    render(views) {
       points.clearLayers();
       routes.clearLayers();
-      for (const { feature, view } of places) {
-        if (view.kind === 'point') drawPoint(points, feature, view);
-        else drawRoute(routes, feature, view);
+      for (const view of views) {
+        if (view.kind === 'point') drawPoint(points, view);
+        else drawRoute(routes, view);
       }
     },
     setRoutesVisible(visible) {
@@ -27,8 +28,8 @@ export function createPlaceLayers(map) {
 // GeoJSON 是 [經度, 緯度]，Leaflet 要 [緯度, 經度]
 const toLatLng = ([lng, lat]) => [lat, lng];
 
-function drawPoint(group, feature, view) {
-  const marker = L.marker(toLatLng(feature.geometry.coordinates), {
+function drawPoint(group, view) {
+  const marker = L.marker(toLatLng(view.coordinates), {
     icon: L.divIcon({
       className: 'poi-custom-container',
       html: `
@@ -47,8 +48,8 @@ function drawPoint(group, feature, view) {
 }
 
 // 路線分兩層：看得見的線不接收事件，另一條較寬的透明線負責點擊與 hover，手指也容易點中
-function drawRoute(group, feature, view) {
-  const latlngs = feature.geometry.coordinates.map(toLatLng);
+function drawRoute(group, view) {
+  const latlngs = view.coordinates.map(toLatLng);
   const visibleLine = L.polyline(latlngs, {
     ...view.line,
     className: `traffic-polyline-${view.tone}`,

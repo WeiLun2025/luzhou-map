@@ -13,6 +13,16 @@ export function popupOptions() {
   };
 }
 
+// 展開或收合彈窗內的區塊會改變高度，超出導覽列時把地圖往下移
+export function keepPopupInView(map) {
+  map.on('popupopen', ({ popup }) => {
+    popup.getElement().addEventListener('toggle', () => {
+      const overflow = paddingTopLeft.y - popup.getElement().getBoundingClientRect().top;
+      if (overflow > 0) map.panBy([0, -overflow]);
+    }, true); // toggle 事件不會冒泡，需在捕獲階段接收
+  });
+}
+
 export function initLayout() {
   const nav = document.querySelector('.top-navbar');
   const hud = document.getElementById('hudBar');

@@ -4,6 +4,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: dark;
   --bg-main: #0c0d10;
   --bg-card: rgba(20, 22, 28, 0.94);
   --bg-card-hover: rgba(28, 31, 40, 0.98);
@@ -595,7 +596,13 @@ body, html {
 }
 
 .popup-container {
-  padding: 16px 18px;
+  margin-top: 26px; /* 留給關閉鈕，不與內容或捲軸重疊 */
+  padding: 0 18px 16px;
+  scrollbar-width: thin;
+  /* 高度不超過導覽列與儀表板之間的空間，超過時在彈窗內捲動 */
+  max-height: max(200px, calc(100vh - var(--navbar-h) - var(--hud-h) - 136px));
+  max-height: max(200px, calc(100dvh - var(--navbar-h) - var(--hud-h) - 136px));
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -660,15 +667,52 @@ body, html {
   border-left-color: var(--green-neon);
 }
 
-/* 📝 生活衝擊與觀察重點（口語白話、生活有感） */
-.popup-impact-text {
+/* 居民推演、已查證事實、尚未確定 */
+.popup-projection h4,
+.popup-section summary {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.popup-projection h5 {
+  font-size: 14px;
+  color: #cbd5e1;
+  margin-top: 8px;
+}
+
+.popup-container ul {
+  padding-left: 20px;
   font-size: 15px;
   line-height: 1.6;
-  color: #f3f4f6;
-  background: rgba(0, 0, 0, 0.2);
-  padding: 8px 10px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.popup-section {
+  border-top: 1px solid #232836;
+  padding-top: 10px;
+}
+
+.popup-section summary {
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.popup-section li + li {
+  margin-top: 8px;
+}
+
+.popup-source {
+  display: block;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.popup-route-label {
+  font-size: 12px;
+  color: #cbd5e1;
+  border: 1px solid #475569;
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
 }
 
 .popup-location-tag {
@@ -677,42 +721,10 @@ body, html {
   line-height: 1.4;
 }
 
-.popup-flow-note {
-  font-size: 13px;
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
-  border: 1px solid #283042;
-  background: #0f1118;
-  color: #d1d5db;
-}
-
-.popup-flow-note.danger b {
-  color: #f87171;
-}
-
-.popup-flow-note.safe b {
-  color: #34d399;
-}
-
-/* 底部防禦與操作區塊 */
-.popup-footer-box {
-  margin-top: 4px;
-  border-top: 1px solid #232836;
-  padding-top: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-/* 💡 安心防禦聲明 */
 .popup-disclaimer {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   color: #94a3b8;
-  background: rgba(255, 255, 255, 0.03);
-  border-left: 3px solid #64748b;
-  padding: 6px 8px;
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
 /* ================= 擬真車流 Polyline 與 Hitbox 動畫樣式 ================= */
@@ -938,14 +950,6 @@ path.leaflet-interactive:active,
   .btn-cta-enter {
     width: 100%;
     justify-content: center;
-  }
-
-  /* 彈窗內容過高時可在彈窗內捲動，不會被導覽列 / HUD 遮住 */
-  .popup-container {
-    max-height: 60vh;
-    max-height: 60dvh;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
   }
 }
 

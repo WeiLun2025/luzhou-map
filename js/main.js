@@ -6,7 +6,7 @@ import { loadData } from './data.js';
 import { initLandingModal } from './landing-modal.js';
 import { initLayout } from './layout.js';
 import { createPlaceLayers } from './place-layers.js';
-import { describeDashboard, describePlace } from './scenario-content.js';
+import { describeDashboard, describePlaces } from './scenario-content.js';
 
 const btnA = document.getElementById('btnScenarioA');
 const btnB = document.getElementById('btnScenarioB');
@@ -21,7 +21,7 @@ function render() {
   btnA.classList.toggle('active', scenario === 'A');
   btnB.classList.toggle('active', scenario === 'B');
   if (!data) return;
-  layers.render(data.features.map(feature => ({ feature, view: describePlace(feature, scenario) })));
+  layers.render(describePlaces(data, scenario));
   renderDashboard(describeDashboard(data, scenario));
 }
 
