@@ -299,8 +299,8 @@ function createPopupContent(feature, scenario) {
 
   // 1. 🔴/🟢 情境標籤
   const scenarioTag = isScenarioA 
-    ? `<span class="popup-badge popup-badge-danger">🔴 若果菜市場進駐</span>`
-    : `<span class="popup-badge popup-badge-safe">🟢 若兩案脫鉤</span>`;
+    ? `<span class="popup-badge popup-badge-danger">🔴 若市場遷入蘆洲</span>`
+    : `<span class="popup-badge popup-badge-safe">🟢 若市場不遷入</span>`;
 
   // 2. 📢 醒目生活結論大字卡
   const headlineHTML = scenario.headline ? `
@@ -334,7 +334,7 @@ function createPopupContent(feature, scenario) {
 
       <div class="popup-footer-box">
         <div class="popup-disclaimer">
-          💡 本模擬為在地鄉親針對都市計畫方案之生活情境推演，非官方評估，數字多為估算，供居民理性討論家園未來。
+          💡 本站由在地居民依公開資料整理與推演，非官方評估。資料來源請見上方「爭議始末」。
         </div>
       </div>
     </div>
@@ -406,8 +406,8 @@ function renderRoutes() {
 
     // 1. 🔴/🟢 情境標籤
     const routeScenarioTag = isScenarioA 
-      ? `<span class="popup-badge popup-badge-danger">🔴 若果菜市場進駐</span>`
-      : `<span class="popup-badge popup-badge-safe">🟢 若兩案脫鉤</span>`;
+      ? `<span class="popup-badge popup-badge-danger">🔴 若市場遷入蘆洲</span>`
+      : `<span class="popup-badge popup-badge-safe">🟢 若市場不遷入</span>`;
 
     // 2. 📢 醒目生活結論大字卡
     const headlineHTML = scenario.headline ? `
@@ -441,7 +441,7 @@ function renderRoutes() {
 
         <div class="popup-footer-box">
           <div class="popup-disclaimer">
-            💡 本模擬為在地鄉親針對都市計畫方案之生活情境推演，非官方評估，數字多為估算，供居民理性討論家園未來。
+            💡 本站由在地居民依公開資料整理與推演，非官方評估。資料來源請見上方「爭議始末」。
           </div>
         </div>
       </div>
@@ -464,37 +464,37 @@ function updateHudDashboard() {
 
   if (isScenarioA) {
     if (elTrucks) {
-      elTrucks.textContent = '估達上千輛次/日 (估算)';
+      elTrucks.textContent = '可能增加（未公布車輛數）';
       elTrucks.className = 'hud-value danger';
     }
     if (elGreen) {
-      elGreen.textContent = '規劃 3.5 公頃批發市場用地';
+      elGreen.textContent = '規劃 3.51 公頃批發市場';
       elGreen.className = 'hud-value danger';
     }
     if (elHospital) {
-      elHospital.textContent = '恐連帶延後 (中央要求再評估)';
+      elHospital.textContent = '同案遭退回，時程未定';
       elHospital.className = 'hud-value warning';
     }
     if (elTrafficSpeed) {
-      elTrafficSpeed.textContent = '尖峰可能 < 15 km/h (推演)';
+      elTrafficSpeed.textContent = '可能增加，視配套而定';
       elTrafficSpeed.className = 'hud-value danger';
     }
   } else {
     if (elTrucks) {
-      elTrucks.textContent = '無批發車流 (維持現況)';
+      elTrucks.textContent = '不增加三重市場車流';
       elTrucks.className = 'hud-value safe';
     }
     if (elGreen) {
-      elGreen.textContent = '維持公園綠地用途 (公24)';
-      elGreen.className = 'hud-value safe';
+      elGreen.textContent = '是否恢復公園：未確定';
+      elGreen.className = 'hud-value warning';
     }
     if (elHospital) {
-      elHospital.textContent = '可獨立審議 (兩案脫鉤)';
-      elHospital.className = 'hud-value safe';
+      elHospital.textContent = '時程仍未確定';
+      elHospital.className = 'hud-value warning';
     }
     if (elTrafficSpeed) {
-      elTrafficSpeed.textContent = '約 40-50 km/h (順暢)';
-      elTrafficSpeed.className = 'hud-value safe';
+      elTrafficSpeed.textContent = '維持現況，尖峰仍壅塞';
+      elTrafficSpeed.className = 'hud-value warning';
     }
   }
 }

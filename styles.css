@@ -416,10 +416,15 @@ body, html {
   color: #d1d5db;
 }
 
-/* 脈絡重點三部曲 */
+.modal-body a,
+.popup-container a {
+  color: #93c5fd;
+}
+
+/* 都市計畫歷程 */
 .timeline-card {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 14px;
 }
 
@@ -444,6 +449,7 @@ body, html {
 .time-step.step-1::before { background: #3b82f6; }
 .time-step.step-2::before { background: var(--red-neon); }
 .time-step.step-3::before { background: var(--yellow-alert); }
+.time-step.step-4::before { background: #9ca3af; }
 
 .step-year {
   font-size: 12px;
@@ -454,6 +460,7 @@ body, html {
 .time-step.step-1 .step-year { color: #60a5fa; }
 .time-step.step-2 .step-year { color: #f87171; }
 .time-step.step-3 .step-year { color: #fbbf24; }
+.time-step.step-4 .step-year { color: #d1d5db; }
 
 .step-title {
   font-size: 14px;
