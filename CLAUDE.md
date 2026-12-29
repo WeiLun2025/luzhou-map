@@ -15,13 +15,13 @@
 - 純 HTML/CSS/JS 加 Leaflet，不使用前端框架或建置工具。
 - 使用瀏覽器原生 ES 模組，進入點為 `js/main.js`。
 - 改完執行測試：`node --test "tests/*.test.js"`。
-- 資源使用相對路徑，網站也會部署在子路徑下。
+- 資源使用相對路徑，GitHub Pages 部署在子路徑下。
 - 網站用 `fetch()` 讀取資料，需經由 HTTP 伺服器開啟：`python -m http.server 8000`。
 
 ## Git
 
 - 直接在 `main` 提交，訊息用繁體中文。
-- push 可能會更新正式網站，每次 push 前先取得維護者同意。
+- push 會自動更新正式網站，每次 push 前先取得維護者同意。
 
 ## Agent skills
 

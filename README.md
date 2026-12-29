@@ -78,7 +78,7 @@ luzhou-map/
 │   └── motion.js           # 判斷是否減少動態效果
 ├── tests/                  # 自動測試
 ├── luzhou_pois.json        # 點位、路線、情境與儀表板文字
-├── assets/favicon.ico      # 網站圖示
+├── assets/                 # 網站圖示與社群預覽圖
 ├── CLAUDE.md               # 給 AI 助理的專案規則
 ├── GLOSSARY.md             # 專案用語表
 ├── docs/agents/            # AI 工作流程設定
@@ -132,14 +132,12 @@ node --test "tests/*.test.js"
 
 ## 🌐 部署方式
 
-### 部署至 GitHub Pages
-1. 將本專案 Push 至 GitHub 倉庫。
-2. 前往 GitHub Repo ➔ **Settings** ➔ **Pages**。
-3. 在 **Branch** 選擇 `main` / `master`，資料夾選擇 `/ (root)`，點擊 **Save** 即可免費上線。
+- **正式網址**：<https://luzhou-map.vercel.app/>（Vercel）
+- **GitHub Pages**：<https://weilun2025.github.io/luzhou-map/>，開啟時會自動導向正式網址，讓舊連結仍可使用。
 
-### 部署至 Vercel
-1. 安裝 Vercel CLI：`npm i -g vercel`
-2. 在專案根目錄執行 `vercel`，按預設步驟完成發佈。
+push 到 `main` 後，兩邊都會自動更新。
+
+如果更換正式網址，請修改 `index.html` 開頭的 `canonical`、導向程式與 `og:` 標籤，以及 `tests/publish.test.js`。
 
 ---
 
