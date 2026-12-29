@@ -24,7 +24,7 @@
   --radius-md: 12px;
   --radius-pill: 30px;
 
-  /* 由 main.js 依實際尺寸寫入，供手機版讓開導覽列 / HUD 使用 */
+  /* 由 js/layout.js 依實際尺寸寫入，供手機版讓開導覽列 / HUD 使用 */
   --navbar-h: 56px;
   --hud-h: 64px;
 }
@@ -758,6 +758,14 @@ path.leaflet-interactive:active,
   box-shadow: 0 4px 16px rgba(0,0,0,0.8) !important;
   pointer-events: none;
 }
+
+.tooltip-headline {
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.tooltip-headline.danger { color: #ff99a0; }
+.tooltip-headline.safe { color: #86efac; }
 
 .traffic-tooltip-safe {
   border-color: #10b981 !important;

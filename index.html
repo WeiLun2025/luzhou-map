@@ -31,20 +31,20 @@
 
     <!-- A/B 雙情境切換群組 -->
     <div class="scenario-group">
-      <button id="btnScenarioA" class="panel-btn btn-scenario-a active" onclick="setScenario(true)" title="查看若三重果菜市場遷入蘆洲的情境推演">
+      <button id="btnScenarioA" class="panel-btn btn-scenario-a active" title="查看若三重果菜市場遷入蘆洲的情境推演">
         🔴 情境 A：市場遷入蘆洲
       </button>
-      <button id="btnScenarioB" class="panel-btn btn-scenario-b" onclick="setScenario(false)" title="查看若三重果菜市場不遷入蘆洲的情境推演">
+      <button id="btnScenarioB" class="panel-btn btn-scenario-b" title="查看若三重果菜市場不遷入蘆洲的情境推演">
         🟢 情境 B：市場不遷入
       </button>
     </div>
 
     <!-- 輔助工具群組 -->
     <div class="scenario-group">
-      <button id="btnToggleTraffic" class="tool-btn active-filter" onclick="toggleTraffic()" title="開關擬真交通路網車流圖層">
+      <button id="btnToggleTraffic" class="tool-btn active-filter" title="開關擬真交通路網車流圖層">
         🚦 車流圖層：已開啟
       </button>
-      <button class="tool-btn" onclick="openLandingModal()" title="檢視都市計畫爭議始末與官方會議紀錄">
+      <button id="btnOpenLanding" class="tool-btn" title="檢視都市計畫爭議始末與官方會議紀錄">
         📜 爭議始末
       </button>
     </div>
@@ -54,24 +54,7 @@
   <main id="map"></main>
 
   <!-- ================= 底部衝擊評估 HUD 儀表板 ================= -->
-  <aside class="hud-impact-bar" id="hudBar">
-    <div class="hud-item">
-      <span class="hud-label">批發採購車流</span>
-      <span class="hud-value danger" id="hudTrucks">可能增加（未公布車輛數）</span>
-    </div>
-    <div class="hud-item">
-      <span class="hud-label">原公24 公園預定地</span>
-      <span class="hud-value danger" id="hudGreen">規劃 3.51 公頃批發市場</span>
-    </div>
-    <div class="hud-item">
-      <span class="hud-label">蘆洲急重症醫院</span>
-      <span class="hud-value warning" id="hudHospital">同案遭退回，時程未定</span>
-    </div>
-    <div class="hud-item">
-      <span class="hud-label">環堤大道尖峰車流</span>
-      <span class="hud-value danger" id="hudTrafficSpeed">可能增加，視配套而定</span>
-    </div>
-  </aside>
+  <aside class="hud-impact-bar" id="hudBar"></aside>
 
   <!-- ================= 恐怖島風格 Landing Page 說明彈窗 ================= -->
   <div id="landingModal" class="modal-overlay hidden">
@@ -83,7 +66,7 @@
           三重果菜市場搬遷蘆洲？銀河灣計畫對在地生活有何影響？<br/>
           依公開的都市計畫規劃內容，推演不同決策下的生活衝擊，供全體鄉親理性參考。本站為居民自發整理的情境推演，非官方評估。
         </p>
-        <button class="modal-close-icon" onclick="closeLandingModal()" title="關閉">✕</button>
+        <button class="modal-close-icon" data-close-modal title="關閉">✕</button>
       </div>
 
       <div class="modal-body">
@@ -144,7 +127,7 @@
           <input type="checkbox" id="dontShowAgainCheckbox">
           記住我的選擇，下次進入不自動跳出
         </label>
-        <button class="btn-cta-enter" onclick="closeLandingModal()">
+        <button class="btn-cta-enter" data-close-modal>
           進入蘆北模擬器 ➔
         </button>
       </div>
@@ -154,6 +137,6 @@
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <!-- 核心主邏輯 -->
-  <script src="./main.js"></script>
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>

@@ -6,6 +6,28 @@
     "author": "蘆洲在地居民",
     "description": "比較三重果菜市場遷入與不遷入蘆洲時，地方生活可能有何不同。內容由在地居民依公開資料整理與推演，非官方評估。"
   },
+  "dashboard": [
+    {
+      "label": "批發採購車流",
+      "scenario_A": { "text": "可能增加（未公布車輛數）", "tone": "danger" },
+      "scenario_B": { "text": "不增加三重市場車流", "tone": "safe" }
+    },
+    {
+      "label": "原公24 公園預定地",
+      "scenario_A": { "text": "規劃 3.51 公頃批發市場", "tone": "danger" },
+      "scenario_B": { "text": "是否恢復公園：未確定", "tone": "warning" }
+    },
+    {
+      "label": "蘆洲急重症醫院",
+      "scenario_A": { "text": "同案遭退回，時程未定", "tone": "warning" },
+      "scenario_B": { "text": "時程仍未確定", "tone": "warning" }
+    },
+    {
+      "label": "環堤大道尖峰車流",
+      "scenario_A": { "text": "可能增加，視配套而定", "tone": "danger" },
+      "scenario_B": { "text": "維持現況，尖峰仍壅塞", "tone": "warning" }
+    }
+  ],
   "features": [
     {
       "type": "Feature",

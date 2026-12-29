@@ -13,6 +13,8 @@
 ## 技術規則
 
 - 純 HTML/CSS/JS 加 Leaflet，不使用前端框架或建置工具。
+- 使用瀏覽器原生 ES 模組，進入點為 `js/main.js`。
+- 改完執行測試：`node --test "tests/*.test.js"`。
 - 資源使用相對路徑，網站也會部署在子路徑下。
 - 網站用 `fetch()` 讀取資料，需經由 HTTP 伺服器開啟：`python -m http.server 8000`。
 
